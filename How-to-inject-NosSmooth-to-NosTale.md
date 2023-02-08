@@ -33,7 +33,7 @@ You will also have to call `IPacketTypesResponder.AddDefaultPackets()` and check
 If you are using `NosSmooth.Game`, you will also have to target `NosSmooth.Data` and choose one of the ways to obtain nostale data, either using .NOS files directly (NosSmooth.Data.NOSFiles) or using a database (NosSmooth.Data.Database). If you are going to use .NOS files directly, be aware that it consumes a lot of memory so far (~100 MB), I will try to optimize that in the future. If you are going to use the database, migration is needed, CLI for that is inside NosSmooth repository. 
 
 ## How to run
-An injector that can call method from c++ library has to be used, I have made one for NosSmooth: [NosSmooth.Injector](https://github.com/Rutherther/NosSmooth.Local/tree/main/src/Inject/NosSmooth.Injector). It is a library so if you want to make your own injector, just target it and use `NosInjector`.
+An injector that can call method from c++ library has to be used, I have made one for NosSmooth using Reloaded.Injector: [NosSmooth.Injector](https://github.com/Rutherther/NosSmooth.Local/tree/main/src/Inject/NosSmooth.Injector). It is a library so if you want to make your own injector, just target it and use `NosInjector`.
 
 There is also ready CLI injector for injecting into NosTale [NosSmooth.Injector.CLI](https://github.com/Rutherther/NosSmooth.Local/tree/main/src/Inject/NosSmooth.Injector.CLI). If you have DllMain inside of your dll in namespace called the same as your dll and there is a Main method inside of it, use: `NosSmooth.Injector.CLI.exe inject NostaleClientX path/to/your/library.dll`. NostaleClientX is the name of the process, it can be different for p-servers or for your own launcher, ie. to localhost server.
 
