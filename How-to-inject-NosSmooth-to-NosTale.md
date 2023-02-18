@@ -10,9 +10,11 @@ The [samples](https://github.com/Rutherther/NosSmooth.Local/tree/main/src/Sample
 <EnableDynamicLoading>true</EnableDynamicLoading>
 ```
 3. Create a public class, preferably called DllMain
-4. Create a public void parameterless method inside DllMain, preferably called Main
+4. Create a public int method taking one argument (can be nuint) inside DllMain, preferably called Main
 5. That method will be called from the c++ library, but to make that possible, it must be marked by `[UnmanagedCallersOnly(EntryPoint = "Main")]` attribute. You won't be able to call that method from managed (.net) code then, but c++ library will be able to call it
 6. This should be enough to make the library injectable, now you just want to make anything you want, [SimplePiiBot](https://github.com/Rutherther/NosSmooth.Local/blob/main/src/Samples/HighLevel/SimplePiiBot/) is probably the most _mature_ sample and uses NosSmooth.Game and Combat extensions so you can take some inspiration there.
+
+The argument passed to the Main method can be passed as a byte array (last parameter of NosInjector.Inject). Parsing is up to you, no format is specified. The size of the array is not present in the injected dll so you have to be sure to know it prior to injecting or pass it in the beginning of the byte array. NosInjector.Inject will return the value from the Main.
 
 You will probably want to target:
 - NosSmooth.Core (just the core, containing abstractions and packet responders)
@@ -34,6 +36,8 @@ If you are using `NosSmooth.Game`, you will also have to target `NosSmooth.Data`
 
 ## How to run
 An injector that can call method from c++ library has to be used, I have made one for NosSmooth using Reloaded.Injector: [NosSmooth.Injector](https://github.com/Rutherther/NosSmooth.Local/tree/main/src/Inject/NosSmooth.Injector). It is a library so if you want to make your own injector, just target it and use `NosInjector`.
+
+To pass arguments to the injected dll, use last parameter of `NosInjector.Inject` called `data`. The inject method will return what the `Main` returned.
 
 There is also ready CLI injector for injecting into NosTale [NosSmooth.Injector.CLI](https://github.com/Rutherther/NosSmooth.Local/tree/main/src/Inject/NosSmooth.Injector.CLI). If you have DllMain inside of your dll in namespace called the same as your dll and there is a Main method inside of it, use: `NosSmooth.Injector.CLI.exe inject NostaleClientX path/to/your/library.dll`. NostaleClientX is the name of the process, it can be different for p-servers or for your own launcher, ie. to localhost server.
 
